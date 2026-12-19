@@ -51,6 +51,11 @@ class Zigbee2MQTTClient(Peripheral):
         "text": "string",
     }
 
+    # Groups and orders of attributes built from exposed items; they go right after the "Zigbee" group (150-160)
+    _ATTR_OPTIONS_GROUP = ("Options", 170)
+    _ATTR_SETTINGS_GROUP = ("Device Settings", 180)
+    _ATTR_DIAGNOSTICS_GROUP = ("Diagnostics", 190)
+
     def __init__(
         self,
         *,
@@ -731,6 +736,13 @@ class Zigbee2MQTTClient(Peripheral):
                     ]
                     values_dict = {v: i for i, v in enumerate(values)}
 
+                if exposed_item["storage"] == "config":
+                    group, order = self._ATTR_OPTIONS_GROUP
+                elif exposed_item.get("category") == "diagnostic":
+                    group, order = self._ATTR_DIAGNOSTICS_GROUP
+                else:
+                    group, order = self._ATTR_SETTINGS_GROUP
+
                 attrdef = {
                     "display_name": exposed_item["label"],
                     "type": type_,
@@ -738,6 +750,8 @@ class Zigbee2MQTTClient(Peripheral):
                     "persisted": False,
                     "property_path": exposed_item["path"],
                     "storage": exposed_item["storage"],
+                    "group": group,
+                    "order": order,
                 }
                 if exposed_item.get("description"):
                     attrdef["description"] = exposed_item["description"]
