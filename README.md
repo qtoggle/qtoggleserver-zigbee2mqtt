@@ -16,10 +16,11 @@ for Zigbee devices controlled by [Zigbee2MQTT](https://www.zigbee2mqtt.io/).
 
 ## Install
 
-If you run [qToggleOS](https://github.com/qtoggle/qtoggleos), you'll need
-[Zigbee](https://github.com/qtoggle/qtoggleos/wiki/Zigbee) support.
+If you run [qToggleOS](https://github.com/qtoggle/qtoggleos), follow
+[Setting Up Zigbee2MQTT on qToggleOS](https://github.com/qtoggle/qtoggleserver-zigbee2mqtt/wiki/Setting-Up-Zigbee2MQTT-on-qToggleOS).
+It covers the add-on, Mosquitto, Zigbee2MQTT, running more than one instance, and common pitfalls.
 
-Install using pip:
+Otherwise, install using pip:
 
     pip install qtoggleserver-zigbee2mqtt
 
