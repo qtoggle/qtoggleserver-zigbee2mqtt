@@ -270,12 +270,13 @@ class DeviceControlPort(BaseDevicePort):
                 for p in self.get_peripheral().get_device_ports() + self.get_peripheral().get_control_ports()
                 if p.is_enabled()
             ]
+            new_safe_friendly_name = self.get_peripheral().make_safe_friendly_name(value)
             device_enabled_port_ids = []
             for port_id in all_enabled_port_ids:
                 if port_id == current_safe_friendly_name:
-                    port_id = value
+                    port_id = new_safe_friendly_name
                 elif port_id.startswith(f"{current_safe_friendly_name}."):
-                    port_id = f"{value}.{port_id[len(current_safe_friendly_name) + 1 :]}"
+                    port_id = f"{new_safe_friendly_name}.{port_id[len(current_safe_friendly_name) + 1 :]}"
                 else:
                     continue
                 device_enabled_port_ids.append(port_id)
