@@ -190,6 +190,8 @@ class DeviceControlPort(BaseDevicePort):
             "type": "string",
             "modifiable": True,
             "persisted": False,
+            "group": "Zigbee",
+            "order": 150,
         },
         "ieee_address": {
             "display_name": "Address",
@@ -198,6 +200,8 @@ class DeviceControlPort(BaseDevicePort):
             "modifiable": False,
             "property_path": ["ieee_address"],
             "storage": "config",
+            "group": "Zigbee",
+            "order": 160,
         },
     }
 
