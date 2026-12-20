@@ -500,6 +500,19 @@ class Zigbee2MQTTClient(Peripheral):
     def get_device_safe_friendly_name(self, friendly_name: str) -> str:
         return self._safe_friendly_name_dict.get(friendly_name, friendly_name)
 
+    @staticmethod
+    def make_safe_friendly_name(friendly_name: str) -> str:
+        """Turn a device friendly name into a valid port id, which allows only letters, digits, `_` and `-`."""
+        if re.match(r"^0x[a-f0-9]{16}$", friendly_name):
+            return f"device_{friendly_name[2:]}"
+
+        # Dots would also split the id into more parts, so they get replaced too
+        safe_friendly_name = re.sub(r"[^a-zA-Z0-9_-]", "_", friendly_name)
+        if not re.match(r"^[a-zA-Z_]", safe_friendly_name):
+            safe_friendly_name = f"device_{safe_friendly_name}"
+
+        return safe_friendly_name
+
     def is_device_online(self, friendly_name: str) -> bool:
         return self._device_online_by_friendly_name.get(friendly_name, False)
 
@@ -677,10 +690,7 @@ class Zigbee2MQTTClient(Peripheral):
         return all_port_args_list
 
     def _port_args_from_device_definition(self, friendly_name: str, definition: dict) -> list[dict[str, Any]]:
-        # Ensure we have a device friendly name that's safe for being used as a port id.
-        safe_friendly_name = friendly_name
-        if re.match(r"^0x[a-f0-9]{16}$", safe_friendly_name):
-            safe_friendly_name = f"device_{safe_friendly_name[2:]}"
+        safe_friendly_name = self.make_safe_friendly_name(friendly_name)
         self._safe_friendly_name_dict[friendly_name] = safe_friendly_name
 
         device_config = self.get_device_config(friendly_name)
