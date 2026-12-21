@@ -623,9 +623,9 @@ class Zigbee2MQTTClient(Peripheral):
                     if port_args["driver"] is DeviceControlPort:
                         attrdefs = port_args.get("additional_attrdefs", {})
                         for attrdef in attrdefs.values():
-                            if attrdef.get("storage") != "state":
+                            if attrdef.get("_storage") != "state":
                                 continue
-                            root_property = attrdef.get("property_path", [])[0]
+                            root_property = attrdef.get("_property_path", [])[0]
                             property_names.add(self._REV_PROPERTY_MAPPING.get(root_property, root_property))
                     else:  # regular device port
                         if port_args.get("storage") == "state":
@@ -757,9 +757,9 @@ class Zigbee2MQTTClient(Peripheral):
                     "display_name": exposed_item["label"],
                     "type": type_,
                     "modifiable": bool(exposed_item.get("access", 0) & 2),
-                    "persisted": False,
-                    "property_path": exposed_item["path"],
-                    "storage": exposed_item["storage"],
+                    "_persisted": False,
+                    "_property_path": exposed_item["path"],
+                    "_storage": exposed_item["storage"],
                     "group": group,
                     "order": order,
                 }
@@ -858,7 +858,7 @@ class Zigbee2MQTTClient(Peripheral):
             return
 
         attrdefs = await control_port.get_additional_attrdefs()
-        attr_properties = {a["property_path"][0] for a in attrdefs.values() if a.get("property_path")}
+        attr_properties = {a["_property_path"][0] for a in attrdefs.values() if a.get("_property_path")}
         if not (attr_properties & changed_properties):
             return
 
