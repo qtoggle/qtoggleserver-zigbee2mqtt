@@ -189,7 +189,7 @@ class DeviceControlPort(BaseDevicePort):
             "description": "Use this attribute to rename your Zigbee device. Set to empty string to remove the device.",
             "type": "string",
             "modifiable": True,
-            "persisted": False,
+            "_persisted": False,
             "group": "Zigbee",
             "order": 150,
         },
@@ -198,8 +198,8 @@ class DeviceControlPort(BaseDevicePort):
             "description": "Zigbee IEEE Address",
             "type": "string",
             "modifiable": False,
-            "property_path": ["ieee_address"],
-            "storage": "config",
+            "_property_path": ["ieee_address"],
+            "_storage": "config",
             "group": "Zigbee",
             "order": 160,
         },
@@ -207,7 +207,7 @@ class DeviceControlPort(BaseDevicePort):
 
     # Force `display_name` not persisted (by qToggleServer) as it's actually persisted by Z2M
     STANDARD_ATTRDEFS = copy.deepcopy(DevicePort.STANDARD_ATTRDEFS)
-    STANDARD_ATTRDEFS["display_name"]["persisted"] = False
+    STANDARD_ATTRDEFS["display_name"]["_persisted"] = False
 
     TYPE = core_ports.TYPE_BOOLEAN
     WRITABLE = True
@@ -304,12 +304,12 @@ class DeviceControlPort(BaseDevicePort):
         if not attrdef:
             return None
 
-        property_path = attrdef.get("property_path")
+        property_path = attrdef.get("_property_path")
         if not property_path:
             return None
 
         # At this point we know this attribute is a Zigbee device property
-        if attrdef["storage"] == "state":
+        if attrdef["_storage"] == "state":
             value = self.get_state_property(property_path)
         else:
             value = self.get_config_property(property_path)
@@ -345,7 +345,7 @@ class DeviceControlPort(BaseDevicePort):
             return
 
         # Ensure this is a Zigbee property
-        if not attrdef.get("property_path"):
+        if not attrdef.get("_property_path"):
             return
 
         if attrdef.get("type") == "boolean":
@@ -359,10 +359,10 @@ class DeviceControlPort(BaseDevicePort):
             except IndexError:
                 raise ValueError(f"Invalid choice: {value}")
 
-        if attrdef["storage"] == "state":
-            await self.set_state_property(attrdef["property_path"], value)
+        if attrdef["_storage"] == "state":
+            await self.set_state_property(attrdef["_property_path"], value)
         else:
-            await self.set_config_property(attrdef["property_path"], value)
+            await self.set_config_property(attrdef["_property_path"], value)
 
     async def read_value(self) -> NullablePortValue:
         return self.get_peripheral().is_device_enabled(self.get_device_friendly_name())
