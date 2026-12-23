@@ -12,6 +12,9 @@ dependencies = [
     "aiomqtt",
 ]
 
+[project.entry-points."qtoggleserver.peripherals"]
+zigbee2mqtt-client = "qtoggleserver.zigbee2mqtt:Zigbee2MQTTClient"
+
 [dependency-groups]
 dev = [
     "pre-commit",
