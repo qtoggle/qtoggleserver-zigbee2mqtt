@@ -28,6 +28,131 @@ class Zigbee2MQTTClient(Peripheral):
     DEFAULT_BRIDGE_REQUEST_TIMEOUT = 10  # seconds
     DEFAULT_PERMIT_JOIN_TIMEOUT = 240  # seconds
 
+    PARAMS = {
+        "mqtt_server": {
+            "display_name": "MQTT Server",
+            "description": "The IP address or the host name of the MQTT server that Zigbee2MQTT uses.",
+            "min": 1,
+            "group": "MQTT",
+            "order": 10,
+        },
+        "mqtt_port": {"display_name": "MQTT Port", "min": 1, "max": 65535, "group": "MQTT", "order": 20},
+        "mqtt_username": {"display_name": "MQTT Username", "group": "MQTT", "order": 30},
+        "mqtt_password": {"display_name": "MQTT Password", "sensitive": True, "group": "MQTT", "order": 40},
+        "mqtt_client_id": {
+            "display_name": "MQTT Client ID",
+            "description": "Must be different for each client of the MQTT server.",
+            "group": "MQTT",
+            "order": 50,
+        },
+        "mqtt_base_topic": {
+            "display_name": "Base Topic",
+            "description": "The base topic from the settings of Zigbee2MQTT.",
+            "min": 1,
+            "group": "MQTT",
+            "order": 60,
+        },
+        "mqtt_reconnect_interval": {
+            "display_name": "Reconnect Interval",
+            "description": "How long to wait before connecting to the MQTT server again.",
+            "unit": "seconds",
+            "min": 1,
+            "group": "MQTT",
+            "order": 70,
+        },
+        "mqtt_logging": {
+            "display_name": "MQTT Logging",
+            "description": "Add the messages of the MQTT client to the log.",
+            "group": "MQTT",
+            "order": 80,
+        },
+        "bridge_prefix": {
+            "display_name": "Port Prefix",
+            "description": (
+                "Goes before the ids of the ports of the bridge itself, such as permit_join. It keeps them apart when "
+                "there is more than one bridge."
+            ),
+            "pattern": "^([a-zA-Z_][a-zA-Z0-9_.-]*)?$",
+            "group": "Bridge",
+            "order": 110,
+        },
+        "bridge_request_timeout": {
+            "display_name": "Request Timeout",
+            "description": "How long to wait for the bridge to answer a request.",
+            "unit": "seconds",
+            "min": 1,
+            "group": "Bridge",
+            "order": 120,
+        },
+        "permit_join_timeout": {
+            "display_name": "Permit Join Timeout",
+            "description": "How long new devices may join, once this is turned on.",
+            "unit": "seconds",
+            "min": 1,
+            "group": "Bridge",
+            "order": 130,
+        },
+        "bridge_logging": {
+            "display_name": "Bridge Logging",
+            "description": "Add the messages of the bridge to the log.",
+            "group": "Bridge",
+            "order": 140,
+        },
+        "device_config": {
+            "type": "object",
+            "display_name": "Device Settings",
+            "description": "Settings for some of the Zigbee devices. Those of all matching names are put together.",
+            "group": "Devices",
+            "order": 210,
+            "keys": {
+                "type": "string",
+                "display_name": "Device Name",
+                "description": "The friendly name of a device, or a pattern such as lamp_*.",
+            },
+            # No defaults here: they would replace what other matching names set
+            "values": {
+                "type": "object",
+                "properties": {
+                    "get_state_property": {
+                        "type": "string",
+                        "display_name": "State Property",
+                        "description": (
+                            "The property to ask for when reading the state of the device; state by default. With no "
+                            "value, the state is never asked for."
+                        ),
+                        "nullable": True,
+                    },
+                    "force_port_properties": {
+                        "type": "list",
+                        "display_name": "Properties as Ports",
+                        "description": "Properties that become ports instead of attributes. Patterns work too.",
+                        "items": {"type": "string", "min": 1},
+                    },
+                    "force_attribute_properties": {
+                        "type": "list",
+                        "display_name": "Properties as Attributes",
+                        "description": "Properties that become attributes instead of ports. Patterns work too.",
+                        "items": {"type": "string", "min": 1},
+                    },
+                    "rename_properties": {
+                        "type": "object",
+                        "display_name": "Renamed Properties",
+                        "description": (
+                            "New names for properties. The first pattern that matches is used, and the new name may "
+                            r"refer to its groups, as in \1."
+                        ),
+                        "keys": {
+                            "type": "string",
+                            "display_name": "Pattern",
+                            "description": "A regular expression for the whole property, such as color.hue.",
+                        },
+                        "values": {"type": "string", "display_name": "New Name", "min": 1},
+                    },
+                },
+            },
+        },
+    }
+
     _MAX_INCOMING_QUEUE_SIZE = 256
     _MAX_OUTGOING_QUEUE_SIZE = 256
 
