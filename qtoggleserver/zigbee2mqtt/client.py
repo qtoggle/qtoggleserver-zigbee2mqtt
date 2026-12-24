@@ -18,6 +18,9 @@ from .exceptions import ClientNotConnected, ErrorResponse, RequestTimeout
 
 
 class Zigbee2MQTTClient(Peripheral):
+    DISPLAY_NAME = "Zigbee2MQTT"
+    DESCRIPTION = "Controls the Zigbee devices of a Zigbee2MQTT server, through MQTT."
+
     DEFAULT_MQTT_PORT = 1883
     DEFAULT_MQTT_CLIENT_ID = "qtoggleserver"
     DEFAULT_MQTT_BASE_TOPIC = "zigbee2mqtt"
