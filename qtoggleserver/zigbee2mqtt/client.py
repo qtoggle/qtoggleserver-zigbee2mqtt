@@ -179,10 +179,11 @@ class Zigbee2MQTTClient(Peripheral):
         "text": "string",
     }
 
-    # Groups and orders of attributes built from exposed items; they go right after the "Zigbee" group (150-160)
-    _ATTR_OPTIONS_GROUP = ("Options", 170)
-    _ATTR_SETTINGS_GROUP = ("Device Settings", 180)
-    _ATTR_DIAGNOSTICS_GROUP = ("Diagnostics", 190)
+    # Groups and orders of attributes built from exposed items. What users may change goes right after the standard
+    # "General" group, and the rest at the end, after the "Zigbee" group (700-710).
+    _ATTR_OPTIONS_GROUP = ("Options", 250)
+    _ATTR_SETTINGS_GROUP = ("Device Settings", 260)
+    _ATTR_DIAGNOSTICS_GROUP = ("Diagnostics", 720)
 
     def __init__(
         self,
